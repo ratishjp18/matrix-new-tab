@@ -65,9 +65,11 @@ body {
 .matrix-clock__time {
   font-family: monospace;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
-  font-weight: 400;
-  color: rgba(0, 255, 65, 0.70);
-  text-shadow: 0 0 18px rgba(0, 255, 65, 0.50), 0 0 40px rgba(0, 255, 65, 0.25);
+  font-weight: 700;
+  color: #e6fff0;
+  text-shadow:
+    0 0 3px #000, 0 0 6px #000, 0 0 10px #000, 0 0 16px #000,
+    0 0 24px rgba(0, 0, 0, 0.9), 0 0 36px rgba(0, 0, 0, 0.8);
   letter-spacing: 0.08em;
   line-height: 1;
   cursor: pointer;
@@ -84,7 +86,9 @@ body {
 .matrix-clock__date {
   font-family: monospace;
   font-size: clamp(0.6rem, 1vw, 0.8rem);
-  color: rgba(0, 255, 65, 0.55);
+  color: #e6fff0;
+  font-weight: 700;
+  text-shadow: 0 0 3px #000, 0 0 6px #000, 0 0 10px #000, 0 0 16px #000;
   letter-spacing: 0.30em;
   margin-top: 10px;
   text-transform: uppercase;
