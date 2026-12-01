@@ -35,22 +35,22 @@
      Overflow apps
   ---------------------------------------------------------- */
   const OVERFLOW_APPS = [
-    { id: 'relim-qa',   name: 'Relim QA',         url: 'https://ed-qa.sunwaretechnologies.com', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://ed-qa.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)'  },
+    { id: 'relim-qa',   name: 'Relim QA',         url: 'https://ed-qa.sunwaretechnologies.com', icon: 'app-icons/relim-icon-dark.png', glowColor: 'rgba(0,255,65,0.60)'  },
     { id: 'protocol-sim', name: 'Protocol Simulator', url: 'https://simulator-dev.sunwaretechnologies.com/', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://simulator-dev.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
     { id: 'bug-tracker', name: 'Bug Tracker',      url: 'https://project.sunwaretechnologies.com/projects/edgedata360/work_packages?query_id=117', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://project.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
-    { id: 'appletv',    name: 'Apple TV+',        url: 'https://tv.apple.com',          icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://tv.apple.com&size=256',         glowColor: 'rgba(255,255,255,0.35)' },
-    { id: 'sonyliv',    name: 'SonyLIV',          url: 'https://www.sonyliv.com',       icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.sonyliv.com&size=256',      glowColor: 'rgba(0,112,206,0.55)'   },
-    { id: 'zee5',       name: 'ZEE5',             url: 'https://www.zee5.com',          icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.zee5.com&size=256',         glowColor: 'rgba(100,28,161,0.55)'  },
-    { id: 'relim-local', name: 'Relim Local',     url: 'http://localhost:5173/home',    icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://ed-qa.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)'  },
+    { id: 'grok-learning', name: 'Grok Learning', url: 'https://learnai.grovatornexus.com', icon: 'app-icons/grok-learning.jpeg', glowColor: 'rgba(168,85,247,0.55)' },
+    { id: 'demo', name: 'Demo', url: 'https://demo.sunwaretechnologies.com/', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://demo.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'sheets', name: 'Sheets', type: 'folder', icon: 'app-icons/folder.svg', glowColor: 'rgba(0,255,65,0.60)', items: [
+      { name: 'Google Sheet',      url: 'https://docs.google.com/spreadsheets/d/1xh3qISgVJFq3YPLEOPv3bndSMBKeFsWvkmwaC2qbQNA/edit?gid=322729002#gid=322729002', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://docs.google.com&size=256' },
+      { name: 'SharePoint Sheet',  url: 'https://sunwareemail-my.sharepoint.com/:x:/g/personal/balavenkatesh_s_sunware_in/IQC_tqCFb6mdSaoJhfOf0gtvAej03gfiq93dG3U8UVXKVS0?e=f45u9L&wdExp=TEAMS-TREATMENT&web=1', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://sunwareemail-my.sharepoint.com&size=256' },
+      { name: 'Sunware Databases', url: 'https://sunwareemail-my.sharepoint.com/:x:/r/personal/it_sunwaretechnologies_com/_layouts/15/Doc.aspx?sourcedoc=%7B037607AD-A059-48C3-9102-A8D2FC89FFB1%7D&file=Sunware-Databases.xlsx&fromShare=true&action=default&mobileredirect=true', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://sunwareemail-my.sharepoint.com&size=256' },
+    ] },
+    { id: 'relim-local', name: 'Relim Local',     url: 'http://localhost:5173/home',    icon: 'app-icons/relim-icon-local.png', glowColor: 'rgba(0,255,65,0.60)'  },
     { id: 'protocol-sim-local', name: 'Protocol Simulator Local', url: 'http://localhost:4800/', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://simulator-dev.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
-    { id: 'amazon',     name: 'Amazon',           url: 'https://www.amazon.in',         icon: 'https://logo.clearbit.com/amazon.in',                                                                                               glowColor: 'rgba(255,153,0,0.55)'   },
-    { id: 'ajio',       name: 'AJIO',             url: 'https://www.ajio.com',          icon: 'https://logo.clearbit.com/ajio.com',                                                                                                glowColor: 'rgba(220,38,38,0.55)'   },
-    { id: 'decathlon',  name: 'Decathlon',        url: 'https://www.decathlon.in',      icon: 'https://logo.clearbit.com/decathlon.in',                                                                                            glowColor: 'rgba(0,130,200,0.55)'   },
-    { id: 'souled',     name: 'The Souled Store', url: 'https://www.thesouledstore.com',icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.thesouledstore.com&size=256',glowColor: 'rgba(239,68,68,0.55)'   },
-    { id: 'pvr',        name: 'PVR Cinemas',      url: 'https://www.pvrcinemas.com',    icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.pvrcinemas.com&size=256',    glowColor: 'rgba(220,38,38,0.55)'   },
-    { id: 'district',   name: 'District',         url: 'https://www.district.in/',      icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.district.in&size=256',      glowColor: 'rgba(0,255,65,0.60)'    },
-    { id: 'proxy',      name: 'Proxy',            url: 'https://www.proxysite.com',     icon: 'https://logo.clearbit.com/proxysite.com',                                                                                           glowColor: 'rgba(0,255,65,0.60)'    },
-    { id: 'linkedin',   name: 'LinkedIn',         url: 'https://www.linkedin.com/',     icon: 'https://logo.clearbit.com/linkedin.com',                                                                                            glowColor: 'rgba(10,102,194,0.55)'  },
+    { id: 'aws-s3', name: 'AWS S3', url: 'https://us-east-1.console.aws.amazon.com/s3/buckets/edgedata-support-team?region=us-east-1&tab=objects', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://aws.amazon.com&size=256', glowColor: 'rgba(255,153,0,0.55)' },
+    { id: 'skill-catalog', name: 'Skill Catalog', url: 'https://cc.sunwaretechnologies.com/skill-agent-catalog', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://cc.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'atlas', name: 'Atlas', url: 'https://atlas.sunwaretechnologies.com', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://atlas.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'scout', name: 'Scout', url: 'https://scout-dev.sunwaretechnologies.com/dashboard', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://scout-dev.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
   ];
 
   /* ----------------------------------------------------------
@@ -178,6 +178,26 @@
     const floatDur   = (3.0 + (index * 0.31 % 1.8)).toFixed(2);
     const floatDelay = (index * 0.43 % 4.0).toFixed(2);
 
+    if (app.type === 'folder') {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.style.setProperty('--glow-color', app.glowColor);
+      tile.style.animationDelay = delay;
+      tile.style.setProperty('--float-dur',   `${floatDur}s`);
+      tile.style.setProperty('--float-delay', `${floatDelay}s`);
+      tile.setAttribute('role', 'button'); tile.setAttribute('tabindex', '0');
+      tile.setAttribute('aria-label', `Open folder ${app.name}`);
+      const minis = app.items.slice(0, 9).map(it => {
+        const fb = `https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${getDomain(it.url)}&size=256`;
+        return `<img src="${escapeAttr(it.icon || fb)}" alt="" draggable="false" data-fallback1="${escapeAttr(fb)}" data-fallback2="app-icons/fallback.svg">`;
+      }).join('');
+      tile.innerHTML = `<div class="tile__icon-wrap"><div class="folder-icon">${minis}</div></div><span class="tile__tooltip">${app.name}</span>`;
+      tile.addEventListener('click', () => openFolder(app, tile));
+      tile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFolder(app, tile); } });
+      tile.addEventListener('mousedown', e => e.preventDefault());
+      return tile;
+    }
+
     if (app.type === 'incognito') {
       const tile = document.createElement('div');
       tile.className = 'tile';
@@ -285,7 +305,7 @@
 
   function setupNavigation() {
     document.body.style.overflow = 'hidden';
-    document.addEventListener('wheel', e => { if (Math.abs(e.deltaY) < 10) return; e.preventDefault(); navigate(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+    document.addEventListener('wheel', e => { if (document.getElementById('folder-overlay')) return; if (Math.abs(e.deltaY) < 10) return; e.preventDefault(); navigate(e.deltaY > 0 ? 1 : -1); }, { passive: false });
     document.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); navigate(1); }
       if (e.key === 'ArrowUp'   || e.key === 'PageUp')   { e.preventDefault(); navigate(-1); }
@@ -506,6 +526,46 @@
   function applyTileLabels() {
     document.body.classList.toggle('labels-always', tileLabels === 'always');
   }
+
+  /* ----------------------------------------------------------
+     Folder overlay (drill-down)
+  ---------------------------------------------------------- */
+  function closeFolder() {
+    const o = document.getElementById('folder-overlay');
+    if (!o || o.classList.contains('folder-overlay--closing')) return;
+    o.classList.add('folder-overlay--closing');
+    document.body.classList.remove('folder-open');
+    setTimeout(() => o.remove(), 320);
+  }
+
+  function openFolder(folder, originEl) {
+    const old = document.getElementById('folder-overlay');
+    if (old) old.remove();
+    const overlay = document.createElement('div');
+    overlay.id = 'folder-overlay';
+    overlay.className = 'folder-overlay';
+
+    // zoom out of the clicked folder's position
+    if (originEl) {
+      const r = originEl.getBoundingClientRect();
+      overlay.style.setProperty('--ox', `${r.left + r.width / 2}px`);
+      overlay.style.setProperty('--oy', `${r.top + r.height / 2}px`);
+    }
+
+    const grid = document.createElement('div');
+    grid.className = `page-grid page-grid--${tileSize} folder-grid`;
+    folder.items.forEach((it, i) => {
+      grid.appendChild(createTileEl({ glowColor: folder.glowColor, ...it }, i));
+    });
+
+    overlay.appendChild(grid);
+    overlay.addEventListener('click', e => { if (!e.target.closest('.tile')) closeFolder(); });
+    // scrolling (zoom out) closes the folder and returns to the home page
+    overlay.addEventListener('wheel', e => { if (Math.abs(e.deltaY) >= 10) closeFolder(); }, { passive: true });
+    document.body.appendChild(overlay);
+    document.body.classList.add('folder-open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFolder(); });
 
   /* ----------------------------------------------------------
      Icon fallback chain

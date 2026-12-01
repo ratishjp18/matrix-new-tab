@@ -681,3 +681,49 @@ body.no-idle-float .tile:hover .tile__icon-wrap {
   .page-dots { right: 10px; }
 }
 @media (max-height: 480px) { .page { padding: 2vh 3vw; } }
+
+/* ============================================================
+   Folder overlay: fully transparent, matrix rain stays visible.
+   Home page zooms away, folder contents zoom in (drill down).
+   ============================================================ */
+.folder-overlay {
+  position: fixed; inset: 0; z-index: 700;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  animation: folderIn 0.35s cubic-bezier(.2,.8,.2,1) both;
+}
+.folder-overlay--closing { animation: folderOut 0.3s ease-in both; pointer-events: none; }
+.folder-grid {
+  width: auto; height: auto;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: clamp(20px, 4vmin, 56px);
+}
+.folder-grid .tile { width: auto; height: auto; }
+@keyframes folderIn  { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes folderOut { from { opacity: 1; transform: scale(1); }   to { opacity: 0; transform: scale(0.3); } }
+
+/* home page recedes while a folder is open */
+.pages-container, #page-dots { transition: opacity 0.3s ease, transform 0.3s ease; }
+body.folder-open .pages-container { opacity: 0; transform: scale(1.15); pointer-events: none; }
+body.folder-open #page-dots { opacity: 0; pointer-events: none; }
+
+/* iOS-style folder icon: translucent rounded square with a 3x3 grid of mini icons */
+.folder-icon {
+  width: 100%; height: 100%; box-sizing: border-box;
+  padding: 11%; border-radius: 22%;
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  gap: 7%; align-content: center;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.08);
+}
+.folder-icon img {
+  width: 100%; height: 100%; object-fit: contain;
+  border-radius: 22%; background: rgba(255, 255, 255, 0.9); padding: 8%; box-sizing: border-box;
+}
+
+/* hide the clock while a folder is open */
+.matrix-clock { transition: opacity 0.3s ease; }
+body.folder-open .matrix-clock { opacity: 0; pointer-events: none; }
