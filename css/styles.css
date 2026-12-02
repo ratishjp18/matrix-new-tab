@@ -785,3 +785,13 @@ body.folder-open .matrix-clock { opacity: 0; pointer-events: none; }
 .apps-manager__form--row .apps-manager__add { white-space: nowrap; }
 .apps-manager__list li.is-folder { font-weight: 600; color: rgba(0, 255, 65, 0.95); }
 .apps-manager__list li.is-child { padding-left: 30px; }
+
+.apps-manager__list li[draggable="true"] { cursor: grab; }
+.apps-manager__list li.is-dragging { opacity: 0.4; }
+.apps-manager__list li.drag-over { box-shadow: 0 -2px 0 rgba(0, 255, 65, 0.9); }
+.apps-manager__move {
+  background: none; border: none; color: rgba(0, 255, 65, 0.9); cursor: pointer;
+  font-size: 0.7rem; padding: 2px 4px; opacity: 0.8;
+}
+.apps-manager__move:hover:not(:disabled) { opacity: 1; }
+.apps-manager__move:disabled { opacity: 0.2; cursor: default; }

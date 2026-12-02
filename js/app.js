@@ -57,7 +57,7 @@
      App list (defaults + user additions/removals)
   ---------------------------------------------------------- */
   const APPS_KEY = 'appsConfig';
-  const emptyApps = () => ({ removed: [], added: [], folderAdds: {}, folderRemoved: {} });
+  const emptyApps = () => ({ removed: [], added: [], folderAdds: {}, folderRemoved: {}, order: [] });
   let appsConfig = emptyApps();
 
   // Folders get their items resolved here: defaults minus removed (by url) plus user-added.
@@ -70,8 +70,27 @@
 
   function getApps() {
     const removed = new Set(appsConfig.removed);
-    return [...PAGE1_APPS, ...OVERFLOW_APPS].filter(a => !removed.has(a.id))
+    const list = [...PAGE1_APPS, ...OVERFLOW_APPS].filter(a => !removed.has(a.id))
       .concat(appsConfig.added).map(resolveApp);
+    const ord = appsConfig.order || [];
+    if (!ord.length) return list;
+    const rank = id => { const i = ord.indexOf(id); return i < 0 ? Infinity : i; };
+    // stable sort: saved order first, anything unknown keeps its natural position at the end
+    return list.map((a, i) => [a, i])
+      .sort((x, y) => (rank(x[0].id) === rank(y[0].id) ? x[1] - y[1] : rank(x[0].id) - rank(y[0].id)))
+      .map(x => x[0]);
+  }
+
+  // Move app `id` so it ends up at position `to` (0-based) in the home screen order.
+  function moveApp(id, to) {
+    const ids = getApps().map(a => a.id);
+    const from = ids.indexOf(id);
+    if (from < 0 || to < 0 || to >= ids.length || from === to) return false;
+    ids.splice(from, 1);
+    ids.splice(to, 0, id);
+    appsConfig.order = ids;
+    saveApps();
+    return true;
   }
 
   function loadApps() {
@@ -349,7 +368,9 @@
 
   function setupNavigation() {
     document.body.style.overflow = 'hidden';
-    document.addEventListener('wheel', e => { if (document.getElementById('folder-overlay') || document.getElementById('apps-manager')) return; if (Math.abs(e.deltaY) < 10) return; e.preventDefault(); navigate(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+    document.addEventListener('wheel', e => { if (document.getElementById('folder-overlay') || document.getElementById('apps-manager')) return;
+      if (e.target.closest && e.target.closest('#settings-panel')) return; // let the settings panel scroll normally
+      if (Math.abs(e.deltaY) < 10) return; e.preventDefault(); navigate(e.deltaY > 0 ? 1 : -1); }, { passive: false });
     document.addEventListener('keydown', e => {
       if (e.target.closest && e.target.closest('input, textarea')) return;
       if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); navigate(1); }
@@ -624,6 +645,7 @@
       return li;
     };
 
+    let dragId = null;
     const render = () => {
       const apps = getApps();
       const keep = select.value;
@@ -632,14 +654,38 @@
       select.value = [...select.options].some(o => o.value === keep) ? keep : '';
 
       list.innerHTML = '';
-      apps.forEach(app => {
+      apps.forEach((app, idx) => {
         const isFolder = app.type === 'folder';
-        list.appendChild(row(app, isFolder ? 'is-folder' : '', () => {
+        const li = row(app, isFolder ? 'is-folder' : '', () => {
           const ci = appsConfig.added.findIndex(a => a.id === app.id);
           if (ci >= 0) appsConfig.added.splice(ci, 1); else appsConfig.removed.push(app.id);
           delete appsConfig.folderAdds[app.id]; delete appsConfig.folderRemoved[app.id];
           saveApps(); buildPages(); render();
-        }, isFolder ? `\uD83D\uDCC1 ${app.name}` : app.name));
+        }, isFolder ? `\uD83D\uDCC1 ${app.name}` : app.name);
+
+        // reorder controls: up / down buttons plus drag and drop
+        li.dataset.id = app.id;
+        li.draggable = true;
+        const del = li.querySelector('.apps-manager__del');
+        const mk = (txt, label, delta) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'apps-manager__move'; b.textContent = txt; b.setAttribute('aria-label', label);
+          b.disabled = (delta < 0 && idx === 0) || (delta > 0 && idx === apps.length - 1);
+          b.addEventListener('click', () => { if (moveApp(app.id, idx + delta)) { buildPages(); render(); } });
+          return b;
+        };
+        li.insertBefore(mk('\u25B2', 'Move up', -1), del);
+        li.insertBefore(mk('\u25BC', 'Move down', 1), del);
+        li.addEventListener('dragstart', e => { dragId = app.id; li.classList.add('is-dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', app.id); });
+        li.addEventListener('dragend',   () => { dragId = null; li.classList.remove('is-dragging'); list.querySelectorAll('.drag-over').forEach(n => n.classList.remove('drag-over')); });
+        li.addEventListener('dragover',  e => { if (!dragId) return; e.preventDefault(); li.classList.add('drag-over'); });
+        li.addEventListener('dragleave', () => li.classList.remove('drag-over'));
+        li.addEventListener('drop', e => {
+          e.preventDefault();
+          if (dragId && dragId !== app.id && moveApp(dragId, idx)) { buildPages(); render(); }
+        });
+        list.appendChild(li);
+
         if (isFolder) {
           app.items.forEach(it => list.appendChild(row(it, 'is-child', () => {
             const ai = (appsConfig.folderAdds[app.id] || []).findIndex(x => x.url === it.url && x.name === it.name);
