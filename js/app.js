@@ -35,9 +35,9 @@
      Overflow apps
   ---------------------------------------------------------- */
   const OVERFLOW_APPS = [
-    { id: 'relim-qa',   name: 'Relim QA',         url: 'https://ed-qa.sunwaretechnologies.com', icon: 'app-icons/relim-icon-dark.png', glowColor: 'rgba(0,255,65,0.60)'  },
-    { id: 'protocol-sim', name: 'Protocol Simulator', url: 'https://simulator-dev.sunwaretechnologies.com/', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://simulator-dev.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
-    { id: 'bug-tracker', name: 'Bug Tracker',      url: 'https://project.sunwaretechnologies.com/projects/edgedata360/work_packages?query_id=117', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://project.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'relim-qa',   name: 'Relim QA',         url: 'https://ed-qa.sunwaretechnologies.com', icon: 'app-icons/protocol-sim.png', glowColor: 'rgba(0,255,65,0.60)'  },
+    { id: 'protocol-sim', name: 'Protocol Simulator', url: 'https://simulator-dev.sunwaretechnologies.com/', icon: 'app-icons/relim-icon-dark.png', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'bug-tracker', name: 'Bug Tracker',      url: 'https://project.sunwaretechnologies.com/projects/edgedata360/work_packages?query_id=117', icon: 'app-icons/bug-tracker.png', glowColor: 'rgba(0,255,65,0.60)' },
     { id: 'grok-learning', name: 'Grok Learning', url: 'https://learnai.grovatornexus.com', icon: 'app-icons/grok-learning.jpeg', glowColor: 'rgba(168,85,247,0.55)' },
     { id: 'demo', name: 'Demo', url: 'https://demo.sunwaretechnologies.com/', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://demo.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
     { id: 'sheets', name: 'Sheets', type: 'folder', icon: 'app-icons/folder.svg', glowColor: 'rgba(0,255,65,0.60)', items: [
@@ -45,10 +45,10 @@
       { name: 'SharePoint Sheet',  url: 'https://sunwareemail-my.sharepoint.com/:x:/g/personal/balavenkatesh_s_sunware_in/IQC_tqCFb6mdSaoJhfOf0gtvAej03gfiq93dG3U8UVXKVS0?e=f45u9L&wdExp=TEAMS-TREATMENT&web=1', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://sunwareemail-my.sharepoint.com&size=256' },
       { name: 'Sunware Databases', url: 'https://sunwareemail-my.sharepoint.com/:x:/r/personal/it_sunwaretechnologies_com/_layouts/15/Doc.aspx?sourcedoc=%7B037607AD-A059-48C3-9102-A8D2FC89FFB1%7D&file=Sunware-Databases.xlsx&fromShare=true&action=default&mobileredirect=true', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://sunwareemail-my.sharepoint.com&size=256' },
     ] },
-    { id: 'relim-local', name: 'Relim Local',     url: 'http://localhost:5173/home',    icon: 'app-icons/relim-icon-local.png', glowColor: 'rgba(0,255,65,0.60)'  },
-    { id: 'protocol-sim-local', name: 'Protocol Simulator Local', url: 'http://localhost:4800/', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://simulator-dev.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
-    { id: 'aws-s3', name: 'AWS S3', url: 'https://us-east-1.console.aws.amazon.com/s3/buckets/edgedata-support-team?region=us-east-1&tab=objects', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://aws.amazon.com&size=256', glowColor: 'rgba(255,153,0,0.55)' },
-    { id: 'skill-catalog', name: 'Skill Catalog', url: 'https://cc.sunwaretechnologies.com/skill-agent-catalog', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://cc.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'relim-local', name: 'Relim Local',     url: 'http://localhost:5173/home',    icon: 'app-icons/protocol-sim-local.png', glowColor: 'rgba(0,255,65,0.60)'  },
+    { id: 'protocol-sim-local', name: 'Protocol Simulator Local', url: 'http://localhost:4800/', icon: 'app-icons/relim-icon-local.png', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'aws-s3', name: 'AWS S3', url: 'https://us-east-1.console.aws.amazon.com/s3/buckets/edgedata-support-team?region=us-east-1&tab=objects', icon: 'app-icons/aws-s3.png', glowColor: 'rgba(106,176,58,0.55)' },
+    { id: 'skill-catalog', name: 'Skill Catalog', url: 'https://cc.sunwaretechnologies.com/skill-agent-catalog', icon: 'app-icons/skill-catalog.png', glowColor: 'rgba(147,51,234,0.60)' },
     { id: 'atlas', name: 'Atlas', url: 'https://atlas.sunwaretechnologies.com', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://atlas.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
     { id: 'scout', name: 'Scout', url: 'https://scout-dev.sunwaretechnologies.com/dashboard', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://scout-dev.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
   ];
