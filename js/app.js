@@ -35,23 +35,85 @@
      Overflow apps
   ---------------------------------------------------------- */
   const OVERFLOW_APPS = [
-    { id: 'relim-qa',   name: 'Relim QA',         url: 'https://ed-qa.sunwaretechnologies.com', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://ed-qa.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)'  },
-    { id: 'protocol-sim', name: 'Protocol Simulator', url: 'https://simulator-dev.sunwaretechnologies.com/', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://simulator-dev.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
-    { id: 'bug-tracker', name: 'Bug Tracker',      url: 'https://project.sunwaretechnologies.com/projects/edgedata360/work_packages?query_id=117', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://project.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
-    { id: 'appletv',    name: 'Apple TV+',        url: 'https://tv.apple.com',          icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://tv.apple.com&size=256',         glowColor: 'rgba(255,255,255,0.35)' },
-    { id: 'sonyliv',    name: 'SonyLIV',          url: 'https://www.sonyliv.com',       icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.sonyliv.com&size=256',      glowColor: 'rgba(0,112,206,0.55)'   },
-    { id: 'zee5',       name: 'ZEE5',             url: 'https://www.zee5.com',          icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.zee5.com&size=256',         glowColor: 'rgba(100,28,161,0.55)'  },
-    { id: 'relim-local', name: 'Relim Local',     url: 'http://localhost:5173/home',    icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://ed-qa.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)'  },
-    { id: 'protocol-sim-local', name: 'Protocol Simulator Local', url: 'http://localhost:4800/', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://simulator-dev.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
-    { id: 'amazon',     name: 'Amazon',           url: 'https://www.amazon.in',         icon: 'https://logo.clearbit.com/amazon.in',                                                                                               glowColor: 'rgba(255,153,0,0.55)'   },
-    { id: 'ajio',       name: 'AJIO',             url: 'https://www.ajio.com',          icon: 'https://logo.clearbit.com/ajio.com',                                                                                                glowColor: 'rgba(220,38,38,0.55)'   },
-    { id: 'decathlon',  name: 'Decathlon',        url: 'https://www.decathlon.in',      icon: 'https://logo.clearbit.com/decathlon.in',                                                                                            glowColor: 'rgba(0,130,200,0.55)'   },
-    { id: 'souled',     name: 'The Souled Store', url: 'https://www.thesouledstore.com',icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.thesouledstore.com&size=256',glowColor: 'rgba(239,68,68,0.55)'   },
-    { id: 'pvr',        name: 'PVR Cinemas',      url: 'https://www.pvrcinemas.com',    icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.pvrcinemas.com&size=256',    glowColor: 'rgba(220,38,38,0.55)'   },
-    { id: 'district',   name: 'District',         url: 'https://www.district.in/',      icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.district.in&size=256',      glowColor: 'rgba(0,255,65,0.60)'    },
-    { id: 'proxy',      name: 'Proxy',            url: 'https://www.proxysite.com',     icon: 'https://logo.clearbit.com/proxysite.com',                                                                                           glowColor: 'rgba(0,255,65,0.60)'    },
-    { id: 'linkedin',   name: 'LinkedIn',         url: 'https://www.linkedin.com/',     icon: 'https://logo.clearbit.com/linkedin.com',                                                                                            glowColor: 'rgba(10,102,194,0.55)'  },
+    { id: 'relim-qa',   name: 'Relim QA',         url: 'https://ed-qa.sunwaretechnologies.com', icon: 'app-icons/protocol-sim.png', glowColor: 'rgba(0,255,65,0.60)'  },
+    { id: 'protocol-sim', name: 'Protocol Simulator', url: 'https://simulator-dev.sunwaretechnologies.com/', icon: 'app-icons/relim-icon-dark.png', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'bug-tracker', name: 'Bug Tracker',      url: 'https://project.sunwaretechnologies.com/projects/edgedata360/work_packages?query_id=117', icon: 'app-icons/bug-tracker.png', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'grok-learning', name: 'Grok Learning', url: 'https://learnai.grovatornexus.com', icon: 'app-icons/grok-learning.jpeg', glowColor: 'rgba(168,85,247,0.55)' },
+    { id: 'demo', name: 'Demo', url: 'https://demo.sunwaretechnologies.com/', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://demo.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'sheets', name: 'Sheets', type: 'folder', icon: 'app-icons/folder.svg', glowColor: 'rgba(0,255,65,0.60)', items: [
+      { name: 'Google Sheet',      url: 'https://docs.google.com/spreadsheets/d/1xh3qISgVJFq3YPLEOPv3bndSMBKeFsWvkmwaC2qbQNA/edit?gid=322729002#gid=322729002', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://docs.google.com&size=256' },
+      { name: 'SharePoint Sheet',  url: 'https://sunwareemail-my.sharepoint.com/:x:/g/personal/balavenkatesh_s_sunware_in/IQC_tqCFb6mdSaoJhfOf0gtvAej03gfiq93dG3U8UVXKVS0?e=f45u9L&wdExp=TEAMS-TREATMENT&web=1', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://sunwareemail-my.sharepoint.com&size=256' },
+      { name: 'Sunware Databases', url: 'https://sunwareemail-my.sharepoint.com/:x:/r/personal/it_sunwaretechnologies_com/_layouts/15/Doc.aspx?sourcedoc=%7B037607AD-A059-48C3-9102-A8D2FC89FFB1%7D&file=Sunware-Databases.xlsx&fromShare=true&action=default&mobileredirect=true', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://sunwareemail-my.sharepoint.com&size=256' },
+    ] },
+    { id: 'relim-local', name: 'Relim Local',     url: 'http://localhost:5173/home',    icon: 'app-icons/protocol-sim-local.png', glowColor: 'rgba(0,255,65,0.60)'  },
+    { id: 'protocol-sim-local', name: 'Protocol Simulator Local', url: 'http://localhost:4800/', icon: 'app-icons/relim-icon-local.png', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'aws-s3', name: 'AWS S3', url: 'https://us-east-1.console.aws.amazon.com/s3/buckets/edgedata-support-team?region=us-east-1&tab=objects', icon: 'app-icons/aws-s3.png', glowColor: 'rgba(106,176,58,0.55)' },
+    { id: 'skill-catalog', name: 'Skill Catalog', url: 'https://cc.sunwaretechnologies.com/skill-agent-catalog', icon: 'app-icons/skill-catalog.png', glowColor: 'rgba(147,51,234,0.60)' },
+    { id: 'atlas', name: 'Atlas', url: 'https://atlas.sunwaretechnologies.com', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://atlas.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
+    { id: 'scout', name: 'Scout', url: 'https://scout-dev.sunwaretechnologies.com/dashboard', icon: 'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://scout-dev.sunwaretechnologies.com&size=256', glowColor: 'rgba(0,255,65,0.60)' },
   ];
+
+  /* ----------------------------------------------------------
+     App list (defaults + user additions/removals)
+  ---------------------------------------------------------- */
+  const APPS_KEY = 'appsConfig';
+  const emptyApps = () => ({ removed: [], added: [], folderAdds: {}, folderRemoved: {}, order: [] });
+  let appsConfig = emptyApps();
+
+  // Folders get their items resolved here: defaults minus removed (by url) plus user-added.
+  function resolveApp(app) {
+    if (app.type !== 'folder') return app;
+    const gone  = new Set(appsConfig.folderRemoved[app.id] || []);
+    const extra = appsConfig.folderAdds[app.id] || [];
+    return { ...app, items: (app.items || []).filter(it => !gone.has(it.url)).concat(extra) };
+  }
+
+  function getApps() {
+    const removed = new Set(appsConfig.removed);
+    const list = [...PAGE1_APPS, ...OVERFLOW_APPS].filter(a => !removed.has(a.id))
+      .concat(appsConfig.added).map(resolveApp);
+    const ord = appsConfig.order || [];
+    if (!ord.length) return list;
+    const rank = id => { const i = ord.indexOf(id); return i < 0 ? Infinity : i; };
+    // stable sort: saved order first, anything unknown keeps its natural position at the end
+    return list.map((a, i) => [a, i])
+      .sort((x, y) => (rank(x[0].id) === rank(y[0].id) ? x[1] - y[1] : rank(x[0].id) - rank(y[0].id)))
+      .map(x => x[0]);
+  }
+
+  // Move app `id` so it ends up at position `to` (0-based) in the home screen order.
+  function moveApp(id, to) {
+    const ids = getApps().map(a => a.id);
+    const from = ids.indexOf(id);
+    if (from < 0 || to < 0 || to >= ids.length || from === to) return false;
+    ids.splice(from, 1);
+    ids.splice(to, 0, id);
+    appsConfig.order = ids;
+    saveApps();
+    return true;
+  }
+
+  function loadApps() {
+    return new Promise(resolve => {
+      const done = cfg => {
+        if (cfg && Array.isArray(cfg.removed) && Array.isArray(cfg.added)) appsConfig = { ...emptyApps(), ...cfg };
+        resolve();
+      };
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.get([APPS_KEY], d => done(d[APPS_KEY]));
+      } else {
+        try { done(JSON.parse(localStorage.getItem(APPS_KEY))); } catch (err) { resolve(); }
+      }
+    });
+  }
+
+  function saveApps() {
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.set({ [APPS_KEY]: appsConfig });
+    } else {
+      try { localStorage.setItem(APPS_KEY, JSON.stringify(appsConfig)); } catch (err) {}
+    }
+  }
 
   /* ----------------------------------------------------------
      State
@@ -133,17 +195,18 @@
      Build all pages
   ---------------------------------------------------------- */
   function buildPages() {
-    const overflowPages = Math.ceil(OVERFLOW_APPS.length / PAGE_SIZE);
-    totalPages = 1 + overflowPages;
+    const apps  = getApps();
+    totalPages  = Math.max(1, Math.ceil(apps.length / PAGE_SIZE));
+    if (currentPage > totalPages - 1) currentPage = totalPages - 1;
 
     const track = document.getElementById('pages-track');
     track.innerHTML = '';
     track.style.transition = 'none';
     track.style.transform  = 'translateY(0)';
 
-    track.appendChild(createPageEl(PAGE1_APPS, PAGE_SIZE - P1_COUNT, 0));
-    for (let p = 0; p < overflowPages; p++) {
-      track.appendChild(createPageEl(OVERFLOW_APPS.slice(p * PAGE_SIZE, (p + 1) * PAGE_SIZE), 0, p + 1));
+    for (let p = 0; p < totalPages; p++) {
+      const slice = apps.slice(p * PAGE_SIZE, (p + 1) * PAGE_SIZE);
+      track.appendChild(createPageEl(slice, PAGE_SIZE - slice.length, p));
     }
 
     renderPageDots();
@@ -177,6 +240,26 @@
     const delay = `${Math.round(Math.abs(col - (COLS - 1) / 2) * 50 + row * 90)}ms`;
     const floatDur   = (3.0 + (index * 0.31 % 1.8)).toFixed(2);
     const floatDelay = (index * 0.43 % 4.0).toFixed(2);
+
+    if (app.type === 'folder') {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.style.setProperty('--glow-color', app.glowColor);
+      tile.style.animationDelay = delay;
+      tile.style.setProperty('--float-dur',   `${floatDur}s`);
+      tile.style.setProperty('--float-delay', `${floatDelay}s`);
+      tile.setAttribute('role', 'button'); tile.setAttribute('tabindex', '0');
+      tile.setAttribute('aria-label', `Open folder ${app.name}`);
+      const minis = app.items.slice(0, 9).map(it => {
+        const fb = `https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${getDomain(it.url)}&size=256`;
+        return `<img src="${escapeAttr(it.icon || fb)}" alt="" draggable="false" data-fallback1="${escapeAttr(fb)}" data-fallback2="app-icons/fallback.svg">`;
+      }).join('');
+      tile.innerHTML = `<div class="tile__icon-wrap"><div class="folder-icon">${minis}</div></div><span class="tile__tooltip">${app.name}</span>`;
+      tile.addEventListener('click', () => openFolder(app, tile));
+      tile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFolder(app, tile); } });
+      tile.addEventListener('mousedown', e => e.preventDefault());
+      return tile;
+    }
 
     if (app.type === 'incognito') {
       const tile = document.createElement('div');
@@ -285,8 +368,11 @@
 
   function setupNavigation() {
     document.body.style.overflow = 'hidden';
-    document.addEventListener('wheel', e => { if (Math.abs(e.deltaY) < 10) return; e.preventDefault(); navigate(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+    document.addEventListener('wheel', e => { if (document.getElementById('folder-overlay') || document.getElementById('apps-manager')) return;
+      if (e.target.closest && e.target.closest('#settings-panel')) return; // let the settings panel scroll normally
+      if (Math.abs(e.deltaY) < 10) return; e.preventDefault(); navigate(e.deltaY > 0 ? 1 : -1); }, { passive: false });
     document.addEventListener('keydown', e => {
+      if (e.target.closest && e.target.closest('input, textarea')) return;
       if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); navigate(1); }
       if (e.key === 'ArrowUp'   || e.key === 'PageUp')   { e.preventDefault(); navigate(-1); }
       if (e.ctrlKey && e.key >= '1' && e.key <= '9') { e.preventDefault(); goToPage(parseInt(e.key, 10) - 1); }
@@ -508,6 +594,193 @@
   }
 
   /* ----------------------------------------------------------
+     Manage apps (add / delete from the UI)
+  ---------------------------------------------------------- */
+  function closeAppsManager() {
+    const m = document.getElementById('apps-manager');
+    if (m) m.remove();
+  }
+
+  function openAppsManager() {
+    closeAppsManager();
+    const m = document.createElement('div');
+    m.id = 'apps-manager';
+    m.className = 'apps-manager';
+    m.innerHTML = `
+      <div class="apps-manager__panel" role="dialog" aria-label="Manage apps">
+        <div class="apps-manager__head"><h2>Manage apps</h2><button class="apps-manager__x" aria-label="Close">&times;</button></div>
+        <form class="apps-manager__form" data-form="app" autocomplete="off">
+          <input name="name" placeholder="Name" required maxlength="40">
+          <input name="url"  placeholder="URL (https://...)" required>
+          <input name="icon" placeholder="Icon URL (optional, defaults to site icon)">
+          <select name="target" aria-label="Add to"></select>
+          <button type="submit" class="apps-manager__add">+ Add app</button>
+        </form>
+        <form class="apps-manager__form apps-manager__form--row" data-form="folder" autocomplete="off">
+          <input name="fname" placeholder="New folder name" required maxlength="30">
+          <button type="submit" class="apps-manager__add">+ Create folder</button>
+        </form>
+        <ul class="apps-manager__list"></ul>
+        <button class="apps-manager__reset" type="button">Restore default apps</button>
+      </div>`;
+    const list   = m.querySelector('.apps-manager__list');
+    const select = m.querySelector('select[name=target]');
+
+    const iconFor = (app) => {
+      const domain = app.url ? getDomain(app.url) : '';
+      const fb = `https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=256`;
+      return { src: app.icon || `https://logo.clearbit.com/${domain}`, fb };
+    };
+
+    const row = (app, cls, onDelete, label) => {
+      const li = document.createElement('li');
+      if (cls) li.className = cls;
+      const { src, fb } = iconFor(app);
+      li.innerHTML = `<img src="${escapeAttr(src)}" alt="" data-fallback1="${escapeAttr(fb)}" data-fallback2="app-icons/fallback.svg">
+        <span></span><button type="button" class="apps-manager__del" aria-label="Delete"></button>`;
+      if (app.type === 'folder') li.querySelector('img').src = 'app-icons/fallback.svg';
+      li.querySelector('span').textContent = label || app.name;
+      li.querySelector('button').textContent = '\u2715';
+      li.querySelector('button').addEventListener('click', onDelete);
+      return li;
+    };
+
+    let dragId = null;
+    const render = () => {
+      const apps = getApps();
+      const keep = select.value;
+      select.innerHTML = '<option value="">Add to: Home screen</option>' +
+        apps.filter(a => a.type === 'folder').map(f => `<option value="${escapeAttr(f.id)}">Add to folder: ${f.name.replace(/</g, '&lt;')}</option>`).join('');
+      select.value = [...select.options].some(o => o.value === keep) ? keep : '';
+
+      list.innerHTML = '';
+      apps.forEach((app, idx) => {
+        const isFolder = app.type === 'folder';
+        const li = row(app, isFolder ? 'is-folder' : '', () => {
+          const ci = appsConfig.added.findIndex(a => a.id === app.id);
+          if (ci >= 0) appsConfig.added.splice(ci, 1); else appsConfig.removed.push(app.id);
+          delete appsConfig.folderAdds[app.id]; delete appsConfig.folderRemoved[app.id];
+          saveApps(); buildPages(); render();
+        }, isFolder ? `\uD83D\uDCC1 ${app.name}` : app.name);
+
+        // reorder controls: up / down buttons plus drag and drop
+        li.dataset.id = app.id;
+        li.draggable = true;
+        const del = li.querySelector('.apps-manager__del');
+        const mk = (txt, label, delta) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'apps-manager__move'; b.textContent = txt; b.setAttribute('aria-label', label);
+          b.disabled = (delta < 0 && idx === 0) || (delta > 0 && idx === apps.length - 1);
+          b.addEventListener('click', () => { if (moveApp(app.id, idx + delta)) { buildPages(); render(); } });
+          return b;
+        };
+        li.insertBefore(mk('\u25B2', 'Move up', -1), del);
+        li.insertBefore(mk('\u25BC', 'Move down', 1), del);
+        li.addEventListener('dragstart', e => { dragId = app.id; li.classList.add('is-dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', app.id); });
+        li.addEventListener('dragend',   () => { dragId = null; li.classList.remove('is-dragging'); list.querySelectorAll('.drag-over').forEach(n => n.classList.remove('drag-over')); });
+        li.addEventListener('dragover',  e => { if (!dragId) return; e.preventDefault(); li.classList.add('drag-over'); });
+        li.addEventListener('dragleave', () => li.classList.remove('drag-over'));
+        li.addEventListener('drop', e => {
+          e.preventDefault();
+          if (dragId && dragId !== app.id && moveApp(dragId, idx)) { buildPages(); render(); }
+        });
+        list.appendChild(li);
+
+        if (isFolder) {
+          app.items.forEach(it => list.appendChild(row(it, 'is-child', () => {
+            const ai = (appsConfig.folderAdds[app.id] || []).findIndex(x => x.url === it.url && x.name === it.name);
+            if (ai >= 0) appsConfig.folderAdds[app.id].splice(ai, 1);
+            else (appsConfig.folderRemoved[app.id] = appsConfig.folderRemoved[app.id] || []).push(it.url);
+            saveApps(); buildPages(); render();
+          })));
+        }
+      });
+    };
+    render();
+
+    m.querySelector('[data-form=app]').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      let url = f.url.value.trim();
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      try { new URL(url); } catch (err) { f.url.setCustomValidity('Invalid URL'); f.url.reportValidity(); f.url.setCustomValidity(''); return; }
+      const entry = { name: f.name.value.trim(), url, icon: f.icon.value.trim() || '' };
+      const target = f.target.value;
+      if (target) {
+        (appsConfig.folderAdds[target] = appsConfig.folderAdds[target] || []).push(entry);
+      } else {
+        appsConfig.added.push({ id: 'custom-' + Date.now(), ...entry, glowColor: 'rgba(0,255,65,0.60)' });
+      }
+      saveApps(); buildPages();
+      f.name.value = ''; f.url.value = ''; f.icon.value = '';
+      render(); f.name.focus();
+      list.scrollTop = target ? 0 : list.scrollHeight;
+    });
+
+    m.querySelector('[data-form=folder]').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      appsConfig.added.push({ id: 'folder-' + Date.now(), name: f.fname.value.trim(), type: 'folder',
+        icon: 'app-icons/fallback.svg', glowColor: 'rgba(0,255,65,0.60)', items: [] });
+      saveApps(); buildPages(); f.reset(); render();
+      select.value = appsConfig.added[appsConfig.added.length - 1].id;
+      list.scrollTop = list.scrollHeight;
+    });
+
+    m.querySelector('.apps-manager__reset').addEventListener('click', () => {
+      if (!confirm('Restore the default apps and remove all added ones?')) return;
+      appsConfig = emptyApps();
+      saveApps(); buildPages(); render();
+    });
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('.apps-manager__x')) closeAppsManager(); });
+    m.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+    document.body.appendChild(m);
+    m.querySelector('input[name=name]').focus();
+  }
+  document.getElementById('manage-apps-btn').addEventListener('click', openAppsManager);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAppsManager(); });
+
+  /* ----------------------------------------------------------
+     Folder overlay (drill-down)
+  ---------------------------------------------------------- */
+  function closeFolder() {
+    const o = document.getElementById('folder-overlay');
+    if (!o || o.classList.contains('folder-overlay--closing')) return;
+    o.classList.add('folder-overlay--closing');
+    document.body.classList.remove('folder-open');
+    setTimeout(() => o.remove(), 320);
+  }
+
+  function openFolder(folder, originEl) {
+    const old = document.getElementById('folder-overlay');
+    if (old) old.remove();
+    const overlay = document.createElement('div');
+    overlay.id = 'folder-overlay';
+    overlay.className = 'folder-overlay';
+
+    // zoom out of the clicked folder's position
+    if (originEl) {
+      const r = originEl.getBoundingClientRect();
+      overlay.style.setProperty('--ox', `${r.left + r.width / 2}px`);
+      overlay.style.setProperty('--oy', `${r.top + r.height / 2}px`);
+    }
+
+    const grid = document.createElement('div');
+    grid.className = `page-grid page-grid--${tileSize} folder-grid`;
+    folder.items.forEach((it, i) => {
+      grid.appendChild(createTileEl({ glowColor: folder.glowColor, ...it }, i));
+    });
+
+    overlay.appendChild(grid);
+    overlay.addEventListener('click', e => { if (!e.target.closest('.tile')) closeFolder(); });
+    // scrolling (zoom out) closes the folder and returns to the home page
+    overlay.addEventListener('wheel', e => { if (Math.abs(e.deltaY) >= 10) closeFolder(); }, { passive: true });
+    document.body.appendChild(overlay);
+    document.body.classList.add('folder-open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFolder(); });
+
+  /* ----------------------------------------------------------
      Icon fallback chain
   ---------------------------------------------------------- */
   document.body.addEventListener('error', e => {
@@ -590,6 +863,7 @@
   ---------------------------------------------------------- */
   async function init() {
     await loadSettings();
+    await loadApps();
     applySettingsToUI();
     buildPages();
     setupNavigation();
