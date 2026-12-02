@@ -727,3 +727,61 @@ body.folder-open #page-dots { opacity: 0; pointer-events: none; }
 /* hide the clock while a folder is open */
 .matrix-clock { transition: opacity 0.3s ease; }
 body.folder-open .matrix-clock { opacity: 0; pointer-events: none; }
+
+/* ============================================================
+   Manage apps
+   ============================================================ */
+.btn-secondary {
+  display: block; width: 100%; padding: 9px 16px; border-radius: 12px; cursor: pointer;
+  background: rgba(0, 255, 65, 0.10); border: 1.5px solid rgba(0, 255, 65, 0.45);
+  color: rgba(0, 255, 65, 0.95); font: inherit; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.04em; transition: background 0.2s ease;
+}
+.btn-secondary:hover { background: rgba(0, 255, 65, 0.2); }
+.apps-manager {
+  position: fixed; inset: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px);
+}
+.apps-manager__panel {
+  width: min(480px, 92vw); max-height: 86vh; display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 20px; border-radius: 18px; color: #e8ffe8;
+  background: rgba(8, 20, 12, 0.96); border: 1px solid rgba(0, 255, 65, 0.35);
+  box-shadow: 0 0 40px rgba(0, 255, 65, 0.18);
+}
+.apps-manager__head { display: flex; justify-content: space-between; align-items: center; }
+.apps-manager__head h2 { margin: 0; font-size: 1rem; color: rgba(0, 255, 65, 0.95); }
+.apps-manager__x { background: none; border: none; color: inherit; font-size: 1.6rem; cursor: pointer; line-height: 1; }
+.apps-manager__form { display: flex; flex-direction: column; gap: 8px; }
+.apps-manager__form input {
+  padding: 8px 10px; border-radius: 10px; font: inherit; font-size: 0.8rem; color: #fff;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); outline: none;
+}
+.apps-manager__form input:focus { border-color: rgba(0, 255, 65, 0.6); }
+.apps-manager__add {
+  padding: 9px; border-radius: 10px; cursor: pointer; font: inherit; font-weight: 600;
+  background: rgba(0, 255, 65, 0.15); border: 1px solid rgba(0, 255, 65, 0.5); color: rgba(0, 255, 65, 0.95);
+}
+.apps-manager__list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; min-height: 80px; }
+.apps-manager__list li {
+  display: flex; align-items: center; gap: 10px; padding: 6px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.82rem;
+}
+.apps-manager__list img { width: 26px; height: 26px; object-fit: contain; border-radius: 6px; background: rgba(255, 255, 255, 0.08); }
+.apps-manager__list span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.apps-manager__del { background: none; border: none; color: rgba(240, 100, 110, 0.95); cursor: pointer; font-size: 1rem; opacity: 0.7; }
+.apps-manager__del:hover { opacity: 1; }
+.apps-manager__reset {
+  background: none; border: none; color: rgba(240, 100, 110, 0.9); cursor: pointer;
+  font: inherit; font-size: 0.75rem; align-self: flex-start; padding: 2px 0;
+}
+
+.apps-manager__form select {
+  padding: 8px 10px; border-radius: 10px; font: inherit; font-size: 0.8rem; color: #fff;
+  background: rgba(20, 40, 28, 0.95); border: 1px solid rgba(255, 255, 255, 0.18); outline: none;
+}
+.apps-manager__form--row { flex-direction: row; }
+.apps-manager__form--row input { flex: 1; }
+.apps-manager__form--row .apps-manager__add { white-space: nowrap; }
+.apps-manager__list li.is-folder { font-weight: 600; color: rgba(0, 255, 65, 0.95); }
+.apps-manager__list li.is-child { padding-left: 30px; }

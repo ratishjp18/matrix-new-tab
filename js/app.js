@@ -54,6 +54,49 @@
   ];
 
   /* ----------------------------------------------------------
+     App list (defaults + user additions/removals)
+  ---------------------------------------------------------- */
+  const APPS_KEY = 'appsConfig';
+  const emptyApps = () => ({ removed: [], added: [], folderAdds: {}, folderRemoved: {} });
+  let appsConfig = emptyApps();
+
+  // Folders get their items resolved here: defaults minus removed (by url) plus user-added.
+  function resolveApp(app) {
+    if (app.type !== 'folder') return app;
+    const gone  = new Set(appsConfig.folderRemoved[app.id] || []);
+    const extra = appsConfig.folderAdds[app.id] || [];
+    return { ...app, items: (app.items || []).filter(it => !gone.has(it.url)).concat(extra) };
+  }
+
+  function getApps() {
+    const removed = new Set(appsConfig.removed);
+    return [...PAGE1_APPS, ...OVERFLOW_APPS].filter(a => !removed.has(a.id))
+      .concat(appsConfig.added).map(resolveApp);
+  }
+
+  function loadApps() {
+    return new Promise(resolve => {
+      const done = cfg => {
+        if (cfg && Array.isArray(cfg.removed) && Array.isArray(cfg.added)) appsConfig = { ...emptyApps(), ...cfg };
+        resolve();
+      };
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.get([APPS_KEY], d => done(d[APPS_KEY]));
+      } else {
+        try { done(JSON.parse(localStorage.getItem(APPS_KEY))); } catch (err) { resolve(); }
+      }
+    });
+  }
+
+  function saveApps() {
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.set({ [APPS_KEY]: appsConfig });
+    } else {
+      try { localStorage.setItem(APPS_KEY, JSON.stringify(appsConfig)); } catch (err) {}
+    }
+  }
+
+  /* ----------------------------------------------------------
      State
   ---------------------------------------------------------- */
   let tileSize        = 'large';
@@ -133,17 +176,18 @@
      Build all pages
   ---------------------------------------------------------- */
   function buildPages() {
-    const overflowPages = Math.ceil(OVERFLOW_APPS.length / PAGE_SIZE);
-    totalPages = 1 + overflowPages;
+    const apps  = getApps();
+    totalPages  = Math.max(1, Math.ceil(apps.length / PAGE_SIZE));
+    if (currentPage > totalPages - 1) currentPage = totalPages - 1;
 
     const track = document.getElementById('pages-track');
     track.innerHTML = '';
     track.style.transition = 'none';
     track.style.transform  = 'translateY(0)';
 
-    track.appendChild(createPageEl(PAGE1_APPS, PAGE_SIZE - P1_COUNT, 0));
-    for (let p = 0; p < overflowPages; p++) {
-      track.appendChild(createPageEl(OVERFLOW_APPS.slice(p * PAGE_SIZE, (p + 1) * PAGE_SIZE), 0, p + 1));
+    for (let p = 0; p < totalPages; p++) {
+      const slice = apps.slice(p * PAGE_SIZE, (p + 1) * PAGE_SIZE);
+      track.appendChild(createPageEl(slice, PAGE_SIZE - slice.length, p));
     }
 
     renderPageDots();
@@ -305,8 +349,9 @@
 
   function setupNavigation() {
     document.body.style.overflow = 'hidden';
-    document.addEventListener('wheel', e => { if (document.getElementById('folder-overlay')) return; if (Math.abs(e.deltaY) < 10) return; e.preventDefault(); navigate(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+    document.addEventListener('wheel', e => { if (document.getElementById('folder-overlay') || document.getElementById('apps-manager')) return; if (Math.abs(e.deltaY) < 10) return; e.preventDefault(); navigate(e.deltaY > 0 ? 1 : -1); }, { passive: false });
     document.addEventListener('keydown', e => {
+      if (e.target.closest && e.target.closest('input, textarea')) return;
       if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); navigate(1); }
       if (e.key === 'ArrowUp'   || e.key === 'PageUp')   { e.preventDefault(); navigate(-1); }
       if (e.ctrlKey && e.key >= '1' && e.key <= '9') { e.preventDefault(); goToPage(parseInt(e.key, 10) - 1); }
@@ -528,6 +573,128 @@
   }
 
   /* ----------------------------------------------------------
+     Manage apps (add / delete from the UI)
+  ---------------------------------------------------------- */
+  function closeAppsManager() {
+    const m = document.getElementById('apps-manager');
+    if (m) m.remove();
+  }
+
+  function openAppsManager() {
+    closeAppsManager();
+    const m = document.createElement('div');
+    m.id = 'apps-manager';
+    m.className = 'apps-manager';
+    m.innerHTML = `
+      <div class="apps-manager__panel" role="dialog" aria-label="Manage apps">
+        <div class="apps-manager__head"><h2>Manage apps</h2><button class="apps-manager__x" aria-label="Close">&times;</button></div>
+        <form class="apps-manager__form" data-form="app" autocomplete="off">
+          <input name="name" placeholder="Name" required maxlength="40">
+          <input name="url"  placeholder="URL (https://...)" required>
+          <input name="icon" placeholder="Icon URL (optional, defaults to site icon)">
+          <select name="target" aria-label="Add to"></select>
+          <button type="submit" class="apps-manager__add">+ Add app</button>
+        </form>
+        <form class="apps-manager__form apps-manager__form--row" data-form="folder" autocomplete="off">
+          <input name="fname" placeholder="New folder name" required maxlength="30">
+          <button type="submit" class="apps-manager__add">+ Create folder</button>
+        </form>
+        <ul class="apps-manager__list"></ul>
+        <button class="apps-manager__reset" type="button">Restore default apps</button>
+      </div>`;
+    const list   = m.querySelector('.apps-manager__list');
+    const select = m.querySelector('select[name=target]');
+
+    const iconFor = (app) => {
+      const domain = app.url ? getDomain(app.url) : '';
+      const fb = `https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=256`;
+      return { src: app.icon || `https://logo.clearbit.com/${domain}`, fb };
+    };
+
+    const row = (app, cls, onDelete, label) => {
+      const li = document.createElement('li');
+      if (cls) li.className = cls;
+      const { src, fb } = iconFor(app);
+      li.innerHTML = `<img src="${escapeAttr(src)}" alt="" data-fallback1="${escapeAttr(fb)}" data-fallback2="app-icons/fallback.svg">
+        <span></span><button type="button" class="apps-manager__del" aria-label="Delete"></button>`;
+      if (app.type === 'folder') li.querySelector('img').src = 'app-icons/fallback.svg';
+      li.querySelector('span').textContent = label || app.name;
+      li.querySelector('button').textContent = '\u2715';
+      li.querySelector('button').addEventListener('click', onDelete);
+      return li;
+    };
+
+    const render = () => {
+      const apps = getApps();
+      const keep = select.value;
+      select.innerHTML = '<option value="">Add to: Home screen</option>' +
+        apps.filter(a => a.type === 'folder').map(f => `<option value="${escapeAttr(f.id)}">Add to folder: ${f.name.replace(/</g, '&lt;')}</option>`).join('');
+      select.value = [...select.options].some(o => o.value === keep) ? keep : '';
+
+      list.innerHTML = '';
+      apps.forEach(app => {
+        const isFolder = app.type === 'folder';
+        list.appendChild(row(app, isFolder ? 'is-folder' : '', () => {
+          const ci = appsConfig.added.findIndex(a => a.id === app.id);
+          if (ci >= 0) appsConfig.added.splice(ci, 1); else appsConfig.removed.push(app.id);
+          delete appsConfig.folderAdds[app.id]; delete appsConfig.folderRemoved[app.id];
+          saveApps(); buildPages(); render();
+        }, isFolder ? `\uD83D\uDCC1 ${app.name}` : app.name));
+        if (isFolder) {
+          app.items.forEach(it => list.appendChild(row(it, 'is-child', () => {
+            const ai = (appsConfig.folderAdds[app.id] || []).findIndex(x => x.url === it.url && x.name === it.name);
+            if (ai >= 0) appsConfig.folderAdds[app.id].splice(ai, 1);
+            else (appsConfig.folderRemoved[app.id] = appsConfig.folderRemoved[app.id] || []).push(it.url);
+            saveApps(); buildPages(); render();
+          })));
+        }
+      });
+    };
+    render();
+
+    m.querySelector('[data-form=app]').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      let url = f.url.value.trim();
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      try { new URL(url); } catch (err) { f.url.setCustomValidity('Invalid URL'); f.url.reportValidity(); f.url.setCustomValidity(''); return; }
+      const entry = { name: f.name.value.trim(), url, icon: f.icon.value.trim() || '' };
+      const target = f.target.value;
+      if (target) {
+        (appsConfig.folderAdds[target] = appsConfig.folderAdds[target] || []).push(entry);
+      } else {
+        appsConfig.added.push({ id: 'custom-' + Date.now(), ...entry, glowColor: 'rgba(0,255,65,0.60)' });
+      }
+      saveApps(); buildPages();
+      f.name.value = ''; f.url.value = ''; f.icon.value = '';
+      render(); f.name.focus();
+      list.scrollTop = target ? 0 : list.scrollHeight;
+    });
+
+    m.querySelector('[data-form=folder]').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      appsConfig.added.push({ id: 'folder-' + Date.now(), name: f.fname.value.trim(), type: 'folder',
+        icon: 'app-icons/fallback.svg', glowColor: 'rgba(0,255,65,0.60)', items: [] });
+      saveApps(); buildPages(); f.reset(); render();
+      select.value = appsConfig.added[appsConfig.added.length - 1].id;
+      list.scrollTop = list.scrollHeight;
+    });
+
+    m.querySelector('.apps-manager__reset').addEventListener('click', () => {
+      if (!confirm('Restore the default apps and remove all added ones?')) return;
+      appsConfig = emptyApps();
+      saveApps(); buildPages(); render();
+    });
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('.apps-manager__x')) closeAppsManager(); });
+    m.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+    document.body.appendChild(m);
+    m.querySelector('input[name=name]').focus();
+  }
+  document.getElementById('manage-apps-btn').addEventListener('click', openAppsManager);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAppsManager(); });
+
+  /* ----------------------------------------------------------
      Folder overlay (drill-down)
   ---------------------------------------------------------- */
   function closeFolder() {
@@ -650,6 +817,7 @@
   ---------------------------------------------------------- */
   async function init() {
     await loadSettings();
+    await loadApps();
     applySettingsToUI();
     buildPages();
     setupNavigation();
